@@ -17,6 +17,10 @@ import matplotlib.dates as mdates
 
 HISTORY_DAYS_SIZE = 30
 
+# Results of the logos-delivery backend are in this subdirectory of a run directory.
+# go-waku results are at the root of the run directory.
+DELIVERY_SUBDIR = "logos-delivery"
+
 def parse_directory_name(dir_name):
     """Parse directory name to extract timestamp and commit hash."""
     # Format: 20241208T172603_9207eaf
@@ -120,11 +124,11 @@ def load_historical_data(benchmarks_dir, days=365):
         dt, commit_hash = parse_directory_name(dir_name)
         if dt and dt >= cutoff_date:
             dir_path = os.path.join(benchmarks_dir, dir_name)
-            data = load_benchmark_data(dir_path)
             historical_data.append({
                 'date': dt,
                 'commit': commit_hash,
-                'data': data
+                'data': load_benchmark_data(dir_path),
+                'delivery_data': load_benchmark_data(os.path.join(dir_path, DELIVERY_SUBDIR)),
             })
     
     # Sort by date
@@ -174,8 +178,11 @@ def create_history_plots(historical_data, output_dir="docs"):
         has_data = False  # Track if we have any data to plot
         max_value = 0  # Track max within the visible window for y-axis scaling
         
-        # Plot each test configuration
-        for test_name, display_name, color in test_configs:
+        # Plot each test configuration: go-waku solid, logos-delivery dashed
+        series = [(test_name, display_name, color, 'data', '-', 'o') for test_name, display_name, color in test_configs]
+        series += [(test_name, f"{display_name}, logos-delivery", color, 'delivery_data', '--', 'x')
+                   for test_name, display_name, color in test_configs]
+        for test_name, display_name, color, data_key, linestyle, marker in series:
             dates = []
             values = []
             
@@ -184,7 +191,7 @@ def create_history_plots(historical_data, output_dir="docs"):
                 # isn't scaled by spikes outside the HISTORY_DAYS_SIZE range
                 if not (window_start <= entry['date'] <= window_end):
                     continue
-                value = get_metric_value(entry['data'], test_name, metric_path)
+                value = get_metric_value(entry[data_key], test_name, metric_path)
                 if value is not None:
                     dates.append(entry['date'])
                     # Convert bytes to KB/MB for better readability
@@ -196,7 +203,7 @@ def create_history_plots(historical_data, output_dir="docs"):
             if dates and values:
                 has_data = True
                 max_value = max(max_value, max(values))
-                plt.plot(dates, values, marker='o', label=display_name, color=color, linewidth=2, markersize=4)
+                plt.plot(dates, values, marker=marker, linestyle=linestyle, label=display_name, color=color, linewidth=2, markersize=4)
         
         # Format the plot
         plt.title(f"{metric_name} - {HISTORY_DAYS_SIZE} Day History", fontsize=14, fontweight='bold')
@@ -212,7 +219,7 @@ def create_history_plots(historical_data, output_dir="docs"):
         
         # Only add legend if we have data
         if has_data:
-            plt.legend(loc='best')
+            plt.legend(loc='upper left', bbox_to_anchor=(1.01, 1), fontsize=9)
         else:
             plt.text(0.5, 0.5, f'No data available for the last {HISTORY_DAYS_SIZE} days',
                     ha='center', va='center', transform=plt.gca().transAxes, 
@@ -409,9 +416,24 @@ def generate_readme_content(current_dir, previous_dir, current_data, previous_da
     content.append(run_table)
     content.append("")
     
-    # Add metrics table
+    content.append("### go-waku")
+    content.append("")
+    content.append("Change from the baseline run in brackets.")
+    content.append("")
     metrics_table = create_metrics_table(current_dir, current_data, previous_data)
     content.append(metrics_table)
+    content.append("")
+
+    content.append("### logos-delivery")
+    content.append("")
+    delivery_dir = os.path.join(current_dir, DELIVERY_SUBDIR)
+    delivery_data = load_benchmark_data(delivery_dir)
+    if delivery_data:
+        content.append("Change from go-waku in the same run in brackets.")
+        content.append("")
+        content.append(create_metrics_table(delivery_dir, delivery_data, current_data))
+    else:
+        content.append("No logos-delivery results in this run.")
     content.append("")
     
     return "\n".join(content)

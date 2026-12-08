@@ -1,0 +1,121 @@
+name: Benchmark
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Backfill from this night (YYYY-MM-DD). Empty runs the current develop HEAD.'
+        required: false
+        default: ''
+      to:
+        description: 'Backfill up to this night (YYYY-MM-DD).'
+        required: false
+        default: ''
+      reps:
+        description: 'Runs per commit; results are the median.'
+        required: false
+        default: '3'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: status-im/status-go
+          ref: develop
+          path: status-go
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - id: plan
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+          REPS: ${{ inputs.reps || '3' }}
+        run: |
+          matrix=$(scripts/gha_plan.sh status-go "$REPS" $FROM $TO)
+          echo "$matrix" | jq .
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  bench:
+    needs: plan
+    name: "bench ${{ matrix.night }} ${{ matrix.short }} (${{ matrix.delivery }}) #${{ matrix.rep }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: status-im/status-go
+          ref: ${{ matrix.commit }}
+          path: status-go
+          persist-credentials: false
+      - name: Runner info
+        run: |
+          nproc
+          lscpu | grep 'Model name'
+      - name: Benchmark
+        env:
+          BUILD_ID: ${{ github.run_id }}-${{ strategy.job-index }}
+        run: scripts/gha_bench.sh status-go "${{ matrix.delivery }}" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: bench-${{ matrix.night }}_${{ matrix.short }}-${{ matrix.rep }}
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: warn
+
+  publish:
+    needs: bench
+    if: always() && needs.bench.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bench-*
+          path: ${{ runner.temp }}/artifacts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Merge results and update README
+        run: |
+          pip install -r requirements.txt
+          python scripts/gha_merge.py "$RUNNER_TEMP/artifacts" benchmarks
+          python scripts/update_readme.py
+      - name: Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks docs README.md
+          git diff --cached --quiet && { echo "Nothing to publish"; exit 0; }
+          git commit -m "Add benchmark results (GitHub Actions run ${GITHUB_RUN_ID})"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 10
+          done
+          exit 1

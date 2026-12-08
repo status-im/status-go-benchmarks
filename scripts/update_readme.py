@@ -21,6 +21,9 @@ HISTORY_DAYS_SIZE = 30
 # go-waku results are at the root of the run directory.
 DELIVERY_SUBDIR = "logos-delivery"
 
+# Runs without this file were produced by the Jenkins nightly job.
+RUNNER_FILE = "runner.txt"
+
 def parse_directory_name(dir_name):
     """Parse directory name to extract timestamp and commit hash."""
     # Format: 20241208T172603_9207eaf
@@ -110,6 +113,24 @@ def get_metric_value(data, test_name, metric_path):
     return current
 
 
+def load_runner(benchmark_dir):
+    """Return the runner name from `runner.txt` (its first word), or "jenkins" if absent."""
+    path = os.path.join(benchmark_dir, RUNNER_FILE)
+    if not os.path.exists(path):
+        return "jenkins"
+    with open(path) as f:
+        return f.readline().split()[0]
+
+
+def runner_changes(historical_data):
+    """Return (date, runner) for every run whose runner differs from the previous run."""
+    changes = []
+    for previous, entry in zip(historical_data, historical_data[1:]):
+        if entry['runner'] != previous['runner']:
+            changes.append((entry['date'], entry['runner']))
+    return changes
+
+
 def load_historical_data(benchmarks_dir, days=365):
     """Load historical benchmark data from the last N days."""
     cutoff_date = datetime.now() - timedelta(days=days)
@@ -129,6 +150,7 @@ def load_historical_data(benchmarks_dir, days=365):
                 'commit': commit_hash,
                 'data': load_benchmark_data(dir_path),
                 'delivery_data': load_benchmark_data(os.path.join(dir_path, DELIVERY_SUBDIR)),
+                'runner': load_runner(dir_path),
             })
     
     # Sort by date
@@ -185,7 +207,8 @@ def create_history_plots(historical_data, output_dir="docs"):
         for test_name, display_name, color, data_key, linestyle, marker in series:
             dates = []
             values = []
-            
+            runners = []
+
             for entry in historical_data:
                 # Only consider data within the visible window so the y-axis
                 # isn't scaled by spikes outside the HISTORY_DAYS_SIZE range
@@ -199,12 +222,25 @@ def create_history_plots(historical_data, output_dir="docs"):
                         value = value / (1024 * 1024)  # Convert to MB
                         unit_display = "MB"
                     values.append(value)
-            
+                    runners.append(entry['runner'])
+
             if dates and values:
                 has_data = True
                 max_value = max(max_value, max(values))
-                plt.plot(dates, values, marker=marker, linestyle=linestyle, label=display_name, color=color, linewidth=2, markersize=4)
+                start = 0
+                for i in range(1, len(runners) + 1):
+                    if i == len(runners) or runners[i] != runners[start]:
+                        plt.plot(dates[start:i], values[start:i], marker=marker, linestyle=linestyle,
+                                 label=display_name if start == 0 else None, color=color,
+                                 linewidth=2, markersize=4)
+                        start = i
         
+        for change_date, runner in runner_changes(historical_data):
+            if window_start <= change_date <= window_end:
+                plt.axvline(change_date, color='gray', linestyle=':', linewidth=1.5)
+                plt.text(change_date, 1.0, f" {runner}", transform=plt.gca().get_xaxis_transform(),
+                         rotation=90, va='top', ha='left', fontsize=9, color='gray')
+
         # Format the plot
         plt.title(f"{metric_name} - {HISTORY_DAYS_SIZE} Day History", fontsize=14, fontweight='bold')
         plt.xlabel("Date", fontsize=12)
@@ -396,6 +432,10 @@ def generate_readme_content(current_dir, previous_dir, current_data, previous_da
         "# status-go-benchmarks",
         "",
         f"Benchmark metrics with {HISTORY_DAYS_SIZE}-day history and latest comparison.",
+        "",
+        "Dotted vertical lines in the charts mark a change of the machine that runs the benchmarks. "
+        "Results from different machines are not directly comparable: CPU, RAM, goroutine and thread "
+        "counts depend on the CPU model and core count.",
         ""
     ]
     
@@ -415,6 +455,12 @@ def generate_readme_content(current_dir, previous_dir, current_data, previous_da
     run_table = create_run_info_table(current_dir, previous_dir)
     content.append(run_table)
     content.append("")
+    runner_path = os.path.join(current_dir, RUNNER_FILE)
+    if os.path.exists(runner_path):
+        with open(runner_path) as f:
+            runner_lines = [line.strip() for line in f if line.strip()]
+        content.append(f"Contender runner: {'; '.join(runner_lines)}.")
+        content.append("")
     
     content.append("### go-waku")
     content.append("")

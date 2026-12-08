@@ -16,16 +16,12 @@ to=${4:-}
 
 # First commit that selects the messaging backend at runtime.
 RUNTIME_BACKEND_COMMIT=8e0fc3441
-# First commit that builds liblogosdelivery into the image with the logos_delivery tag.
-TAG_BACKEND_COMMIT=9747988cc
 
 cd "${sg_dir}"
 
 delivery_mode() {
   if git merge-base --is-ancestor "${RUNTIME_BACKEND_COMMIT}" "$1"; then
     echo runtime
-  elif git merge-base --is-ancestor "${TAG_BACKEND_COMMIT}" "$1"; then
-    echo build-tag
   else
     echo none
   fi

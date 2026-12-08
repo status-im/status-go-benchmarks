@@ -1,3 +1,2 @@
 github-actions ubuntu-24.04
 go-waku: median of 3 runs
-logos-delivery: median of 3 runs

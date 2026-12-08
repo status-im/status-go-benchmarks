@@ -4,10 +4,9 @@
 # Usage: gha_bench.sh <status-go-dir> <delivery-mode> <out-dir>
 #
 # delivery-mode is one of:
-#   runtime   - the commit selects the messaging backend at runtime; go-waku and
-#               logos-delivery run against one image.
-#   build-tag - logos-delivery needs a second image built with the logos_delivery tag.
-#   none      - go-waku only.
+#   runtime - the commit selects the messaging backend at runtime; go-waku and
+#             logos-delivery run against one image.
+#   none    - go-waku only.
 #
 # go-waku results are written to <out-dir>, logos-delivery results to
 # <out-dir>/logos-delivery, matching the layout of the benchmarks repo.
@@ -45,16 +44,5 @@ fi
 ./scripts/run_benchmark.sh
 exit_code=$?
 cp -r "${results}/." "${out_dir}/" || true
-
-if [[ "${mode}" == "build-tag" ]]; then
-  sed -i 's|^docker build \. \\$|docker build . --build-arg "build_tags=gowaku_no_rln logos_delivery" \\|' scripts/run_benchmark.sh
-  grep -q 'build_tags=gowaku_no_rln logos_delivery' scripts/run_benchmark.sh || {
-    echo "Failed to add the logos_delivery build tag to run_benchmark.sh" >&2
-    exit 1
-  }
-  BUILD_ID="${BUILD_ID}-ld" ./scripts/run_benchmark.sh || echo "Benchmark failed on logos-delivery" >&2
-  mkdir -p "${out_dir}/logos-delivery"
-  cp -r "${results}/." "${out_dir}/logos-delivery/" || true
-fi
 
 exit ${exit_code}

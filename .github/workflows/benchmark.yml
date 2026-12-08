@@ -1,6 +1,9 @@
 name: Benchmark
 
 on:
+  push:
+    branches: [gha-benchmarks]
+    paths: [benchmark-request.txt]
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -52,7 +55,11 @@ jobs:
           TO: ${{ inputs.to }}
           REPS: ${{ inputs.reps || '3' }}
         run: |
-          matrix=$(scripts/gha_plan.sh status-go "$REPS" $FROM $TO)
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            read -r FROM TO REPS _ < benchmark-request.txt || true
+            [[ "$FROM" == "-" ]] && FROM="" TO=""
+          fi
+          matrix=$(scripts/gha_plan.sh status-go "${REPS:-3}" $FROM $TO)
           echo "$matrix" | jq .
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 

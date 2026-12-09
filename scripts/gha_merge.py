@@ -10,6 +10,8 @@ of one run: test JSON/PNG files at the root, logos-delivery results under
 `<benchmarks-dir>/<night>_<short-commit>/`: every numeric field of a test JSON
 is the median over the repetitions, other fields and the PNG chart come from
 the first repetition. A `runner.txt` records the runner and repetition count.
+A night holds one GitHub Actions run: a new run replaces an earlier one of the
+same night.
 """
 
 import json
@@ -69,6 +71,16 @@ def merge_dir(rep_dirs, target):
     return max(len(p) for p in json_files.values())
 
 
+def remove_same_night(benchmarks_dir, run):
+    """Remove other GitHub Actions runs of the night of `run`; Jenkins runs are kept."""
+    night = run[:8]
+    for name in os.listdir(benchmarks_dir):
+        path = os.path.join(benchmarks_dir, name)
+        if name != run and name.startswith(night) and os.path.exists(os.path.join(path, "runner.txt")):
+            print(f"{run}: replaces {name}")
+            shutil.rmtree(path)
+
+
 def main():
     artifacts_dir, benchmarks_dir = sys.argv[1], sys.argv[2]
 
@@ -87,6 +99,7 @@ def main():
         if not any(counts.values()):
             print(f"{run}: no results")
             continue
+        remove_same_night(benchmarks_dir, run)
         with open(os.path.join(target, "runner.txt"), "w") as f:
             f.write("github-actions ubuntu-24.04\n")
             for backend, count in counts.items():

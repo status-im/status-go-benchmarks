@@ -1,0 +1,37 @@
+name: Nightly benchmark
+
+on:
+  push:
+    branches: [ci/nightly-benchmark]
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Backfill from this night (YYYY-MM-DD). Empty runs the current develop HEAD.'
+        required: false
+        default: ''
+      to:
+        description: 'Backfill up to this night (YYYY-MM-DD).'
+        required: false
+        default: ''
+      reps:
+        description: 'Runs per commit; results are the median.'
+        required: false
+        default: '3'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    uses: status-im/status-go-benchmarks/.github/workflows/benchmark.yml@gha-benchmarks
+    with:
+      from: ${{ inputs.from }}
+      to: ${{ inputs.to }}
+      reps: ${{ inputs.reps || '3' }}
+      results-branch: gha-benchmarks

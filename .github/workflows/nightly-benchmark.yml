@@ -1,8 +1,6 @@
 name: Nightly benchmark
 
 on:
-  push:
-    branches: [ci/nightly-benchmark]
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:

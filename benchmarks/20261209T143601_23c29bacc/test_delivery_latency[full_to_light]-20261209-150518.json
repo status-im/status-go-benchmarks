@@ -1,0 +1,99 @@
+{
+  "timestamp": 1796828541.6349235,
+  "version": "unknown",
+  "events": {
+    "CreateAccountAndLogin": 1796828502.5659773,
+    "Logged in": 1796828505.0135744,
+    "Contacts made": 1796828511.665205,
+    "Measurement done": 1796828540.674355
+  },
+  "metrics": {
+    "cpu": {
+      "median": 2.7923789523684523,
+      "max": 108.50542713567839
+    },
+    "ram": {
+      "median": 58.474609375,
+      "max": 111.78125
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 5080.9021126649295,
+          "max": 27743.833039811187
+        },
+        "total_bytes": 236984,
+        "total_packets": 1263
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 10447.372881391202,
+          "max": 37578.06953872169
+        },
+        "total_bytes": 519594,
+        "total_packets": 1164
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 3.8671875,
+        "max": 10.65625
+      },
+      "total_memory_mb": {
+        "median": 33.080360412597656,
+        "max": 127.47489166259766
+      },
+      "gc_count": 21,
+      "num_goroutines_max": 234,
+      "num_threads_max": 13
+    },
+    "latency": {
+      "fleet": "status-go.test",
+      "fleets_config": "/usr/status-user/config/wakufleetconfig.json",
+      "sender_light": false,
+      "receiver_light": true,
+      "debounce_interval_ms": 1000,
+      "idle_after_receive_s": 1.0,
+      "receive_timeout_s": 20,
+      "send_to_receive_p50_ms": 1392.9000100001758,
+      "send_to_receive_max_ms": 1495.3060980001283,
+      "send_to_delivered_p50_ms": 2606.72793599997,
+      "first_message_ms": 997.6032289998784,
+      "first_message_delivered_ms": 2213.820281999915,
+      "first_message_timed_out": false,
+      "samples": 11,
+      "delivered_samples": 11,
+      "messages_sent": 12,
+      "messages_received": 12,
+      "receive_timeouts": 0,
+      "aborted_after": null,
+      "samples_ms": [
+        1327.0206570000482,
+        1434.7385230000782,
+        1385.1550290000887,
+        1384.9880509999366,
+        1390.468870999939,
+        1388.6515469998812,
+        1392.5471940001444,
+        1386.9465360000959,
+        1389.030608999974,
+        1389.0786500001013,
+        1385.4886910000914
+      ],
+      "delivered_ms": [
+        2618.1648000001587,
+        2680.3670199999488,
+        2630.7032800000343,
+        2630.0767489999544,
+        2632.283634000032,
+        2624.4615989999147,
+        2630.7521170001564,
+        2626.2619740000446,
+        2623.219676999952,
+        2625.811354999996,
+        2619.3951400000515
+      ]
+    }
+  }
+}

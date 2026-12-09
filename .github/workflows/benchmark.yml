@@ -1,27 +1,29 @@
 name: Benchmark
 
 on:
-  workflow_call:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
     inputs:
       from:
         description: 'Backfill from this night (YYYY-MM-DD). Empty runs the current develop HEAD.'
-        type: string
+        required: false
         default: ''
       to:
         description: 'Backfill up to this night (YYYY-MM-DD).'
-        type: string
+        required: false
         default: ''
       reps:
         description: 'Runs per commit; results are the median.'
-        type: string
+        required: false
         default: '3'
-      results-branch:
-        description: 'Branch that holds the scripts and receives the results.'
-        type: string
-        default: 'gha-benchmarks'
 
 permissions:
   contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -35,7 +37,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ inputs.results-branch }}
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -66,7 +67,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ inputs.results-branch }}
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -95,8 +95,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          ref: ${{ inputs.results-branch }}
       - uses: actions/download-artifact@v4
         with:
           pattern: bench-*
@@ -111,7 +109,7 @@ jobs:
           python scripts/update_readme.py
       - name: Push
         env:
-          BRANCH: ${{ inputs.results-branch }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,0 +1,102 @@
+{
+  "timestamp": 1797821850.557454,
+  "version": "unknown",
+  "events": {
+    "CreateAccountAndLogin": 1797821796.43263,
+    "Logged in": 1797821799.467663,
+    "Contacts made": 1797821806.028061,
+    "Receiver unpaused": 1797821847.3436708,
+    "Measurement done": 1797821850.0582252
+  },
+  "metrics": {
+    "cpu": {
+      "median": 0.7133578334864592,
+      "max": 110.20351758793969
+    },
+    "ram": {
+      "median": 64.4609375,
+      "max": 102.80078125
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 3759.2035156382462,
+          "max": 53338.73458945798
+        },
+        "total_bytes": 357538,
+        "total_packets": 1496
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 6960.367097280579,
+          "max": 41349.97441189762
+        },
+        "total_bytes": 588334,
+        "total_packets": 1334
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 4.5703125,
+        "max": 19.046875
+      },
+      "total_memory_mb": {
+        "median": 28.076454162597656,
+        "max": 116.13114166259766
+      },
+      "gc_count": 21,
+      "num_goroutines_max": 117,
+      "num_threads_max": 17
+    },
+    "latency": {
+      "fleet": "status-go.test",
+      "fleets_config": "/usr/status-user/config/wakufleetconfig.json",
+      "sender_light": false,
+      "receiver_light": false,
+      "debounce_interval_ms": 1000,
+      "idle_after_receive_s": 1.0,
+      "receive_timeout_s": 20,
+      "samples": 0,
+      "delivered_samples": 12,
+      "messages_sent": 12,
+      "messages_received": 12,
+      "receive_timeouts": 0,
+      "aborted_after": null,
+      "pause_seconds": 41.30863931299973,
+      "unpause_to_first_batch_ms": 1188.073892000375,
+      "unpause_to_last_ms": 1188.073892000375,
+      "unpause_to_delivered_p50_ms": 2227.164170000151,
+      "messages_in_first_batch": 12,
+      "batches": 1,
+      "samples_ms": [
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375,
+        1188.073892000375
+      ],
+      "delivered_ms": [
+        2227.6753330002066,
+        2224.670902000071,
+        2221.48769200021,
+        2222.49302299997,
+        2228.6883320002744,
+        2225.6378750003023,
+        2229.6674379999786,
+        2232.65811400006,
+        2230.670618000204,
+        2231.6710830000375,
+        2226.6530070000954,
+        2223.6678020003637
+      ]
+    }
+  }
+}

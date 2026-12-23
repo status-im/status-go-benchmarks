@@ -1,0 +1,102 @@
+{
+  "timestamp": 1797994507.3648195,
+  "version": "unknown",
+  "events": {
+    "CreateAccountAndLogin": 1797994453.2497237,
+    "Logged in": 1797994455.9299195,
+    "Contacts made": 1797994463.0727296,
+    "Receiver unpaused": 1797994504.3463376,
+    "Measurement done": 1797994507.0047581
+  },
+  "metrics": {
+    "cpu": {
+      "median": 0.6947,
+      "max": 108.02226700251889
+    },
+    "ram": {
+      "median": 64.26953125,
+      "max": 108.05078125
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 4017.878962892474,
+          "max": 53935.54723564974
+        },
+        "total_bytes": 348088,
+        "total_packets": 1513
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 7320.882377889658,
+          "max": 39598.69278697098
+        },
+        "total_bytes": 592972,
+        "total_packets": 1358
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 4.8203125,
+        "max": 7.3984375
+      },
+      "total_memory_mb": {
+        "median": 27.217079162597656,
+        "max": 123.73270416259766
+      },
+      "gc_count": 21,
+      "num_goroutines_max": 120,
+      "num_threads_max": 17
+    },
+    "latency": {
+      "fleet": "status-go.test",
+      "fleets_config": "/usr/status-user/config/wakufleetconfig.json",
+      "sender_light": false,
+      "receiver_light": false,
+      "debounce_interval_ms": 1000,
+      "idle_after_receive_s": 1.0,
+      "receive_timeout_s": 20,
+      "samples": 0,
+      "delivered_samples": 12,
+      "messages_sent": 12,
+      "messages_received": 12,
+      "receive_timeouts": 0,
+      "aborted_after": null,
+      "pause_seconds": 41.27137576000041,
+      "unpause_to_first_batch_ms": 1157.2535579998657,
+      "unpause_to_last_ms": 1157.2535579998657,
+      "unpause_to_delivered_p50_ms": 2227.3294059998534,
+      "messages_in_first_batch": 12,
+      "batches": 1,
+      "samples_ms": [
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657,
+        1157.2535579998657
+      ],
+      "delivered_ms": [
+        2226.7940669999007,
+        2211.8775480003023,
+        2227.7736999994886,
+        2224.4442860001072,
+        2225.2582789997177,
+        2228.4790499998053,
+        2221.9443479998517,
+        2226.0193029997026,
+        2222.778913000184,
+        2229.375025999616,
+        2230.2293209995696,
+        2223.590642999625
+      ]
+    }
+  }
+}

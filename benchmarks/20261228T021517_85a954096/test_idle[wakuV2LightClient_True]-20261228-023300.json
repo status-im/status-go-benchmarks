@@ -1,0 +1,53 @@
+{
+  "timestamp": 1798425181.40375,
+  "version": "unknown",
+  "events": {
+    "Sleep for 5 seconds": 1798425093.243976,
+    "CreateAccountAndLogin": 1798425098.2554512,
+    "Logged in": 1798425100.4994864,
+    "Sleep for 60 seconds": 1798425100.5479076,
+    "FreeOSMemory": 1798425160.5492783
+  },
+  "metrics": {
+    "cpu": {
+      "median": 0.48518169749754964,
+      "max": 109.65386934673367
+    },
+    "ram": {
+      "median": 51.568359375,
+      "max": 120.29296875
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 624.8658685110258,
+          "max": 25174.579542211428
+        },
+        "total_bytes": 98928,
+        "total_packets": 830
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 4999.021366172823,
+          "max": 34124.483945412
+        },
+        "total_bytes": 480602,
+        "total_packets": 640
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 1.734375,
+        "max": 81.9140625
+      },
+      "total_memory_mb": {
+        "median": 26.545204162597656,
+        "max": 135.98270416259766
+      },
+      "gc_count": 18,
+      "num_goroutines_max": 178,
+      "num_threads_max": 14
+    }
+  }
+}

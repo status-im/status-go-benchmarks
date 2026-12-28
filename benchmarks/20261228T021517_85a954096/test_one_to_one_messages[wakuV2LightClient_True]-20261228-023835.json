@@ -1,0 +1,56 @@
+{
+  "timestamp": 1798425512.5309992,
+  "version": "unknown",
+  "events": {
+    "Sleep for 5 seconds": 1798425353.1954784,
+    "CreateAccountAndLogin": 1798425358.2051735,
+    "Logged in": 1798425359.8719497,
+    "Send 200 messages to AUT": 1798425364.9350936,
+    "Sleep for 30 seconds": 1798425402.230715,
+    "Send 200 messages from AUT": 1798425398.3577826,
+    "Sleep for 60 seconds": 1798425432.2310739,
+    "FreeOSMemory": 1798425492.2476027
+  },
+  "metrics": {
+    "cpu": {
+      "median": 0.5543295739348371,
+      "max": 124.21756345177666
+    },
+    "ram": {
+      "median": 75.41796875,
+      "max": 123.80078125
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 732.9086989472675,
+          "max": 313127.7631563183
+        },
+        "total_bytes": 2471360,
+        "total_packets": 9978
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 6816.833140231978,
+          "max": 439470.15291961044
+        },
+        "total_bytes": 4893304,
+        "total_packets": 8822
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 6.5,
+        "max": 78.1796875
+      },
+      "total_memory_mb": {
+        "median": 35.998329162597656,
+        "max": 140.38895416259766
+      },
+      "gc_count": 93,
+      "num_goroutines_max": 428,
+      "num_threads_max": 15
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "timestamp": 1798513298.8405797,
+  "version": "unknown",
+  "events": {
+    "CreateAccountAndLogin": 1798513245.7306468,
+    "Logged in": 1798513248.335269,
+    "Contacts made": 1798513269.833611,
+    "Measurement done": 1798513298.5832381
+  },
+  "metrics": {
+    "cpu": {
+      "median": 1.8237406483790524,
+      "max": 109.86559193954659
+    },
+    "ram": {
+      "median": 63.51953125,
+      "max": 109.4140625
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 4423.465335056957,
+          "max": 46029.864329250035
+        },
+        "total_bytes": 347346,
+        "total_packets": 1673
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 8967.21227101655,
+          "max": 43762.33492291827
+        },
+        "total_bytes": 661955,
+        "total_packets": 1512
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 4.3515625,
+        "max": 7.4140625
+      },
+      "total_memory_mb": {
+        "median": 27.678016662597656,
+        "max": 123.61551666259766
+      },
+      "gc_count": 22,
+      "num_goroutines_max": 121,
+      "num_threads_max": 17
+    },
+    "latency": {
+      "fleet": "status-go.test",
+      "fleets_config": "/usr/status-user/config/wakufleetconfig.json",
+      "sender_light": false,
+      "receiver_light": true,
+      "debounce_interval_ms": 1000,
+      "idle_after_receive_s": 1.0,
+      "receive_timeout_s": 20,
+      "send_to_receive_p50_ms": 1388.5859729998629,
+      "send_to_receive_max_ms": 1399.116837999827,
+      "send_to_delivered_p50_ms": 2567.6931279999735,
+      "first_message_ms": 1025.3115709997473,
+      "first_message_delivered_ms": 2168.661616999998,
+      "first_message_timed_out": false,
+      "samples": 11,
+      "delivered_samples": 11,
+      "messages_sent": 12,
+      "messages_received": 12,
+      "receive_timeouts": 0,
+      "aborted_after": null,
+      "samples_ms": [
+        1371.1398170003122,
+        1020.9885519998352,
+        1453.8848860001963,
+        1390.0746960002834,
+        1388.9901219999956,
+        1389.5541319998301,
+        1385.8938480002507,
+        1388.5859729998629,
+        1394.5899809996263,
+        1385.8068059998914,
+        1383.0719560000944
+      ],
+      "delivered_ms": [
+        2526.323335000143,
+        1378.3219100000679,
+        2617.0588370000587,
+        2546.0040309999385,
+        2546.9716349998635,
+        2545.70693200003,
+        2540.583553000033,
+        2542.4055299999964,
+        2542.6394259998233,
+        2532.590336999874,
+        2528.0263730001025
+      ]
+    }
+  }
+}

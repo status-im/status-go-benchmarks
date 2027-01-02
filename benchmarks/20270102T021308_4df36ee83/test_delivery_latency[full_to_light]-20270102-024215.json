@@ -1,0 +1,99 @@
+{
+  "timestamp": 1798857708.650802,
+  "version": "unknown",
+  "events": {
+    "CreateAccountAndLogin": 1798857669.5675714,
+    "Logged in": 1798857672.5534163,
+    "Contacts made": 1798857679.5538056,
+    "Measurement done": 1798857708.5944958
+  },
+  "metrics": {
+    "cpu": {
+      "median": 4.197427455919396,
+      "max": 112.14893401015229
+    },
+    "ram": {
+      "median": 59.88671875,
+      "max": 103.171875
+    },
+    "network": {
+      "rx": {
+        "bytes_per_sec": {
+          "median": 5782.422900850766,
+          "max": 28835.41678932563
+        },
+        "total_bytes": 262091,
+        "total_packets": 1327
+      },
+      "tx": {
+        "bytes_per_sec": {
+          "median": 11325.104689292228,
+          "max": 37115.87746401284
+        },
+        "total_bytes": 519515,
+        "total_packets": 1200
+      },
+      "total_errors": 0
+    },
+    "expvar": {
+      "idle_memory_mb": {
+        "median": 5.60546875,
+        "max": 9.234375
+      },
+      "total_memory_mb": {
+        "median": 33.213172912597656,
+        "max": 116.7053451538086
+      },
+      "gc_count": 22,
+      "num_goroutines_max": 240,
+      "num_threads_max": 14
+    },
+    "latency": {
+      "fleet": "status-go.test",
+      "fleets_config": "/usr/status-user/config/wakufleetconfig.json",
+      "sender_light": false,
+      "receiver_light": true,
+      "debounce_interval_ms": 1000,
+      "idle_after_receive_s": 1.0,
+      "receive_timeout_s": 20,
+      "send_to_receive_p50_ms": 1388.084901000184,
+      "send_to_receive_max_ms": 1424.3142459999945,
+      "send_to_delivered_p50_ms": 2617.2940349999863,
+      "first_message_ms": 986.1916130000736,
+      "first_message_delivered_ms": 2202.653226999928,
+      "first_message_timed_out": false,
+      "samples": 11,
+      "delivered_samples": 11,
+      "messages_sent": 12,
+      "messages_received": 12,
+      "receive_timeouts": 0,
+      "aborted_after": null,
+      "samples_ms": [
+        1311.0406079999848,
+        1448.2380660001581,
+        1388.084901000184,
+        1388.039906999893,
+        1391.6709370000717,
+        1378.906089000111,
+        1387.906742000041,
+        1389.8068169999078,
+        1386.7238440000165,
+        1390.0955019998946,
+        1390.5500610001127
+      ],
+      "delivered_ms": [
+        2611.5298780000558,
+        2687.5711510001565,
+        2629.8383850000846,
+        2624.30812599996,
+        2621.9808170001215,
+        2615.3480509999554,
+        2617.838401999961,
+        2617.2940349999863,
+        2616.2578060000214,
+        2615.119494000055,
+        2610.530813000196
+      ]
+    }
+  }
+}
